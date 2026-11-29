@@ -61,31 +61,31 @@ const links = await getSavedLinks(CURIUS_USER_ID);
                         {links
                             .toSorted(
                                 (a, b) =>
-                                    a.createdDate.getTime() -
-                                    b.createdDate.getTime(),
+                                    a.createdAt.getTime() -
+                                    b.createdAt.getTime(),
                             )
                             .map((link) => (
                                 <li>
                                     <a
                                         rel="noopener"
                                         target="_blank"
-                                        href={link.link}
+                                        href={link.link.url}
                                         class="decoration-accent decoration-2 hover:underline"
                                     >
-                                        {link.title}
+                                        {link.link.title}
                                     </a>
                                     <div class="text-secondary text-base">
                                         <RelativeDateTime
-                                            date={link.createdDate}
+                                            date={link.createdAt}
                                         />
                                     </div>
-                                    {link.comments.length > 0 && (
+                                    {link.notes.length > 0 && (
                                         <details class="text-base">
                                             <summary class="cursor-pointer">
                                                 My comments
                                             </summary>
                                             <div class="border-secondary/50 border-l-2 ps-4 italic">
-                                                {link.comments[0].text
+                                                {link.notes[0].text
                                                     .split("\n\n")
                                                     .map((par) => (
                                                         <p class="mt-2">
