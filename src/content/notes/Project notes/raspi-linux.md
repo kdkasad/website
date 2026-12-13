@@ -16,6 +16,9 @@ platforms as well.
 > machine, `pi` is the Pi, and `container` is the builder container on the build
 > machine.
 
+The Linux repository took ~8 GiB after building, and the container image takes
+another ~1 GiB.
+
 # 1. Check out sources
 
 Clone the Linux sources using Git:
