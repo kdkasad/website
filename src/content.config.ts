@@ -59,6 +59,12 @@ const ProjectSchema = ({ image }: SchemaContext) =>
             },
         );
 
+const commonToBlogsAndNotes = {
+    title: z.string().nonempty(),
+    description: z.string().nonempty(),
+    toc: z.enum(["collapse", "expand", "none"]).default("collapse"),
+};
+
 export const collections = {
     // This collection is a mapping of devicon IDs to metadata used when
     // displaying them, such as a full name for what the icon represents and a
@@ -80,20 +86,17 @@ export const collections = {
     blog: defineCollection({
         loader: glob({ pattern: "**/*.md{,x}", base: "src/content/blog" }),
         schema: z.object({
-            title: z.string().nonempty(),
+            ...commonToBlogsAndNotes,
             author: z.string().nonempty().default("Kian Kasad"),
-            description: z.string().nonempty(),
             date: z.coerce.date(),
             draft: z.boolean().default(false),
-            toc: z.enum(["collapse", "expand", "none"]).default("collapse"),
         }),
     }),
 
     notes: defineCollection({
         loader: glob({ pattern: "**/*.md{,x}", base: "src/content/notes" }),
         schema: z.object({
-            title: z.string().nonempty(),
-            description: z.string().nonempty(),
+            ...commonToBlogsAndNotes,
             hidden: z.boolean().default(false),
         }),
     }),

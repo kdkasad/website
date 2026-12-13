@@ -92,7 +92,7 @@ function getPostPath(post: CollectionEntry<"blog" | "notes">): string {
 
     <Prose>
         {
-            isBlog && post.data.toc !== "none" && headings.length > 0 && (
+            post.data.toc !== "none" && headings.length > 0 && (
                 <BlogPostTOC open={post.data.toc === "expand"} {headings} />
             )
         }
