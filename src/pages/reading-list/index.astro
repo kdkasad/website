@@ -61,8 +61,8 @@ const links = await getSavedLinks(CURIUS_USER_ID);
                         {links
                             .toSorted(
                                 (a, b) =>
-                                    a.createdAt.getTime() -
-                                    b.createdAt.getTime(),
+                                    b.createdAt.getTime() -
+                                    a.createdAt.getTime(),
                             )
                             .map((link) => (
                                 <li>
