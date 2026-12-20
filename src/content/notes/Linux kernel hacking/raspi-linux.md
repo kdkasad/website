@@ -29,31 +29,37 @@ builder:~$ git clone https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/li
 
 # 2. Create builder Podman container
 
-Instead of installing all the cross-compiling dependencies/toolchains on the
-builder, I created a container image which contains them all, so it's easier to
-remove once I'm done and also can be easily moved to other machines.
+I use the [Linux-optimized LLVM toolchain provided on kernel.org][kllvm] to
+build the kernel, rather than the default GCC toolchain.
+
+[kllvm]: https://kernel.org/pub/tools/llvm/
+
+Instead of installing the LLVM toolchain and any libraries/dependencies needed
+on the builder, I created a container image which contains them all, so it's
+easier to remove once I'm done and also can be easily moved to other machines.
 
 ```dockerfile
-FROM docker.io/library/debian:trixie
+FROM docker.io/library/debian:trixie AS llvm-installer
+RUN apt-get update && apt-get install -y xz-utils && rm -rf /var/lib/apt/lists/*
+ADD https://kernel.org/pub/tools/llvm/files/llvm-23.1.8-x86_64.tar.xz /tmp
+RUN cd /tmp && tar -xJf llvm-23.1.8-x86_64.tar.xz
+RUN mkdir -p /usr/local && mv -t /usr/local /tmp/llvm-23.1.8-x86_64/*
 
+FROM docker.io/library/debian:trixie AS generic-builder
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential crossbuild-essential-arm64 \
-    bc bison flex libssl-dev libelf-dev libncurses-dev \
-    git perl python3 pahole kmod bear \
-    gzip xz-utils zstd cpio rsync ca-certificates \
+    libc6-dev libncurses-dev libssl-dev libgcc-14-dev libelf-dev \
+    make bc flex bison pkgconf python3 xz-utils pahole kmod \
+    perl-base rsync \
+    libgcc-s1 libicu76 liblzma5 libstdc++6 \
+    libxml2 libzstd1 zlib1g \
     && rm -rf /var/lib/apt/lists/*
-
-# This doesn't need to be its own step, but I added this set of dependencies
-# after building the image with the first set, so I made it a separate step to
-# take advantage of layer caching.
-RUN apt-get update && apt-get install -y \
-    autoconf gettext libtool pkg-config \
-    libc6-dev-arm64-cross linux-libc-dev-arm64-cross \
-    && rm -rf /var/lib/apt/lists/*
-
-ENV ARCH=arm64
-ENV CROSS_COMPILE=aarch64-linux-gnu-
+COPY --from=llvm-installer /usr/local /usr/local
+COPY --from=clangd-installer /usr/local /usr/local
+ENV LLVM=1
 WORKDIR /src
+
+FROM generic-builder
+ENV ARCH=arm64
 ```
 
 ```console
