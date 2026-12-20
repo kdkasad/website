@@ -81,19 +81,21 @@ const devicons = await Promise.all(
                 )
             }
 
-            <figure
-                class="mt-8 mb-8 flex flex-1 flex-col items-center gap-4 px-4 sm:px-0"
-            >
-                <Picture
-                    formats={["avif", "webp", "png"]}
-                    src={project.data.image.file}
-                    alt={project.data.image.alt ?? ""}
-                    class="max-h-80 w-auto rounded-lg shadow-lg"
-                />
-                <figcaption class="text-center text-stone-500">
-                    {project.data.image.caption}
-                </figcaption>
-            </figure>
+            {
+                project.data.image && (
+                    <figure class="mt-8 mb-8 flex flex-1 flex-col items-center gap-4 px-4 sm:px-0">
+                        <Picture
+                            formats={["avif", "webp", "png"]}
+                            src={project.data.image.file}
+                            alt={project.data.image.alt ?? ""}
+                            class="max-h-80 w-auto rounded-lg shadow-lg"
+                        />
+                        <figcaption class="text-center text-stone-500">
+                            {project.data.image.caption}
+                        </figcaption>
+                    </figure>
+                )
+            }
 
             {/* For small layout */}
             <details class="project-card-prose lg:hidden">

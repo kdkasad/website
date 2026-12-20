@@ -15,11 +15,13 @@ const ProjectSchema = ({ image }: SchemaContext) =>
             title: z.string(),
             tagline: z.string(),
             year: z.coerce.string(),
-            image: z.object({
-                file: image(),
-                caption: z.string(),
-                alt: z.string().optional(),
-            }),
+            image: z
+                .object({
+                    file: image(),
+                    caption: z.string(),
+                    alt: z.string().optional(),
+                })
+                .optional(),
             githubId: z
                 .string()
                 .regex(
