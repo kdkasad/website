@@ -1,5 +1,5 @@
 ---
-title: Advice for courses which use C/C++
+title: Advice for Purdue CS courses which use C/C++
 description: My advice on tools you should use when taking Purdue CS's C/C++-based courses.
 ---
 

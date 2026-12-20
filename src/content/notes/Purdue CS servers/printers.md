@@ -1,5 +1,5 @@
 ---
-title: Printing on the CS/CoS printers
+title: Printing on the Purdue CS/CoS printers
 description: How to use the free printers provided to students and faculty of the College of Science.
 ---
 
