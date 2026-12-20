@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import PurdueHackersLogo from "../bits/PurdueHackersLogo.astro";
 
 export interface Props {
     headingStyle: string;
@@ -31,6 +32,24 @@ const { headingStyle } = Astro.props;
         </div>
         <div class="flex flex-row items-center gap-8">
             <div class="flex-auto font-bold">
+                <a href="https://purduehackers.com" data-highlight>
+                    Engineering lead
+                    <span class="sr-only">@</span>
+                    <span class="whitespace-nowrap">
+                        <PurdueHackersLogo
+                            class="inline-grid size-5 -translate-y-1 align-middle"
+                        />&nbsp;Purdue</span
+                    > Hackers
+                </a>
+            </div>
+            <div
+                class="text-secondary flex-initial text-right text-lg font-medium"
+            >
+                Since Feb 2026
+            </div>
+        </div>
+        <div class="flex flex-row items-center gap-8">
+            <div class="flex-auto font-bold">
                 Linux Engineer intern
                 <span class="sr-only">@</span>
                 <span class="whitespace-nowrap"
@@ -45,18 +64,6 @@ const { headingStyle } = Astro.props;
                 class="text-secondary flex-initial text-right text-lg font-medium"
             >
                 Summer 2026
-            </div>
-        </div>
-        <div class="flex flex-row items-center gap-8">
-            <div class="flex-auto font-bold">
-                <a href="#github-calendar" data-highlight>
-                    Open source developer
-                </a>
-            </div>
-            <div
-                class="text-secondary flex-initial text-right text-lg font-medium"
-            >
-                In my free time
             </div>
         </div>
     </div>
