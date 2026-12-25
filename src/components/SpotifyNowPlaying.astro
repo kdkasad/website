@@ -22,6 +22,8 @@ if (data?.item?.type === "track" && data.item.artists.length > 0) {
 } else if (data?.item?.type === "episode") {
     artistsOrShow = data.item.show.name;
 }
+
+Astro.response.headers.set("Cache-Control", "public, max-age=15, s-maxage=15");
 ---
 
 <div

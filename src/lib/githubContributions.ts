@@ -83,7 +83,7 @@ export async function getGitHubContributionWeeks(
     username: string,
     startDate: Date,
 ): Promise<ContributionInfo> {
-    const endDate = new Date();
+    const endDate = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
     // Perform API requests concurrently, fetching one year at a time
     const apiRequests = [];

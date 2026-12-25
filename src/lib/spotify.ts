@@ -375,7 +375,7 @@ const CurrentlyPlayingSchema = z
     .nullable();
 export type NowPlaying = z.infer<typeof CurrentlyPlayingSchema>;
 
-const nowPlayingCache = new TimedCache<NowPlaying>(1000 * 30); // 15-second TTL
+const nowPlayingCache = new TimedCache<NowPlaying>(1000 * 15); // 15-second TTL
 export async function getNowPlaying(): Promise<NowPlaying> {
     const cached = nowPlayingCache.get();
     console.log(

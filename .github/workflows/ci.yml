@@ -4,9 +4,6 @@ on:
   push: {}
   pull_request: {}
   workflow_dispatch: {}
-  # Build daily so commit graph gets updated
-  schedule:
-    - cron: '40 23 * * *'
 
 env:
   BASE_URL: ${{ vars.BASE_URL }}

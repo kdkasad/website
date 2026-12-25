@@ -23,6 +23,12 @@ const contributionInfo: ContributionInfo = SKIP_REMOTE
     : await getGitHubContributionWeeks("kdkasad", new Date("2020-01-01"));
 const firstDay = contributionInfo.weeks[0]?.find((day) => day !== null);
 const lastDay = contributionInfo.weeks.at(-1)?.at(-1);
+
+// Cache this component for 1 hour
+Astro.response.headers.set(
+    "Cache-Control",
+    "public, s-maxage=3600, stale-while-revalidate=3600",
+);
 ---
 
 <github-calendar
